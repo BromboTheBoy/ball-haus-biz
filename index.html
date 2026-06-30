@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ball Haus Biz — The Commercial Layer of Ball Haus</title>
+<meta name="description" content="Ball Haus Biz connects football communities and brands. Businesses invest in clubs, members earn verified commissions, and Ball Haus Cards tie it all to one identity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch-dark:#0B2E22;
+    --pitch:#155C33;
+    --turf-light:#2F9E5C;
+    --chalk:#F4F1E6;
+    --chalk-dim:#E7E2D2;
+    --ink:#0A0F0C;
+    --gold:#E3A93D;
+    --gold-deep:#B9831F;
+    --slate:#5B6B61;
+    --line-dark:rgba(244,241,230,0.14);
+    --line-light:rgba(10,15,12,0.12);
+    --radius-card:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--chalk);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:0.01em;text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(227,169,61,0.18);}
+  .eyebrow.dark{color:var(--pitch);}
+  .eyebrow.dark::before{background:var(--pitch);box-shadow:0 0 0 3px rgba(21,92,51,0.12);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,46,34,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;color:var(--chalk);}
+  .brand .mark{
+    width:34px;height:34px;border-radius:7px;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;color:var(--pitch-dark);font-size:16px;
+  }
+  .brand .name{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:0.02em;}
+  .brand .name span{color:var(--gold);}
+  .navlinks{display:flex;gap:30px;align-items:center;}
+  .navlinks a{
+    color:rgba(244,241,230,0.78);font-size:13.5px;font-weight:500;
+    transition:color .15s ease;
+  }
+  .navlinks a:hover{color:var(--chalk);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:8px;
+    font-size:13.5px;font-weight:700;
+    cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-gold{background:var(--gold);color:var(--pitch-dark);}
+  .btn-gold:hover{background:#edb84d;}
+  .btn-ghost-dark{border-color:rgba(244,241,230,0.35);color:var(--chalk);}
+  .btn-ghost-dark:hover{border-color:var(--chalk);background:rgba(244,241,230,0.06);}
+  .btn-ink{background:var(--ink);color:var(--chalk);}
+  .btn-ink:hover{background:#1b231e;}
+  .btn-outline-ink{border-color:rgba(10,15,12,0.25);color:var(--ink);}
+  .btn-outline-ink:hover{border-color:var(--ink);}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:radial-gradient(circle at 18% -10%, #134a30 0%, var(--pitch-dark) 55%, #07211a 100%);
+    color:var(--chalk);
+    padding:76px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;
+    align-items:center;
+    padding-bottom:54px;
+  }
+  .hero h1{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(40px,5vw,64px);
+    line-height:0.98;
+    margin:18px 0 22px;
+    text-transform:uppercase;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p.lead{
+    font-size:17px;line-height:1.65;color:rgba(244,241,230,0.78);
+    max-width:480px;margin:0 0 30px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line-dark);
+    padding-top:22px;gap:18px;
+  }
+  .stat-row .stat b{
+    display:block;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--chalk);
+  }
+  .stat-row .stat span{font-size:11.5px;color:rgba(244,241,230,0.55);letter-spacing:0.03em;}
+
+  .pitch-card{
+    background:linear-gradient(180deg, var(--pitch) 0%, #11522f 100%);
+    border:1px solid rgba(244,241,230,0.12);
+    border-radius:18px;
+    padding:18px 18px 14px;
+  }
+  .pitch-card .pc-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:10px;padding:0 4px;
+  }
+  .pitch-card .pc-head .live{
+    display:flex;align-items:center;gap:6px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--gold);
+  }
+  .pitch-card .pc-head .live .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.6s ease-in-out infinite;}
+  .pitch-card .pc-head .pc-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(244,241,230,0.55);letter-spacing:0.1em;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .pitch-wrap{position:relative;}
+  .pitch-labels{
+    display:flex;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;
+    color:rgba(244,241,230,0.55);padding:8px 14px 0;
+  }
+  .ticker{
+    margin-top:12px;padding:12px 14px;border-top:1px solid rgba(244,241,230,0.12);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .ticker .t-label{font-size:11px;color:rgba(244,241,230,0.5);}
+  .ticker .t-val{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:14px;}
+
+  /* ===== SECTION SHELLS ===== */
+  section{padding:88px 0;}
+  .section-head{max-width:600px;margin-bottom:46px;}
+  .section-head h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(28px,3.4vw,40px);
+    text-transform:uppercase;
+    margin:14px 0 0;
+    line-height:1.04;
+  }
+  .section-head p{font-size:15.5px;color:var(--slate);line-height:1.65;margin-top:14px;max-width:520px;}
+  .dark-section{background:var(--pitch-dark);color:var(--chalk);}
+  .dark-section .section-head p{color:rgba(244,241,230,0.62);}
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .step{
+    background:#fff;border:1px solid var(--line-light);border-radius:var(--radius-card);
+    padding:26px 24px 28px;position:relative;
+  }
+  .step .step-num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-deep);
+    background:#FBF1DC;display:inline-block;padding:3px 9px;border-radius:5px;font-weight:700;
+  }
+  .step h3{font-size:18px;margin:16px 0 8px;font-weight:700;}
+  .step p{font-size:14px;color:var(--slate);line-height:1.6;margin:0;}
+  .step .step-arrow{
+    position:absolute;right:-29px;top:50%;transform:translateY(-50%);
+    color:var(--line-light);font-size:20px;
+  }
+  @media(max-width:880px){.step .step-arrow{display:none;}}
+
+  /* ===== NETWORK / CLUBS ===== */
+  .clubs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .club-card{
+    background:#fff;border:1px solid var(--line-light);border-radius:var(--radius-card);
+    padding:22px;transition:border-color .15s ease, transform .15s ease;
+  }
+  .club-card:hover{border-color:var(--pitch);transform:translateY(-3px);}
+  .club-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+  .club-init{
+    width:42px;height:42px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;font-size:15px;color:#fff;
+    background:var(--pitch);
+  }
+  .club-status{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;
+    padding:4px 9px;border-radius:20px;font-weight:700;
+  }
+  .club-status.live{background:#E1F5EE;color:#085041;}
+  .club-status.soon{background:var(--chalk-dim);color:var(--slate);}
+  .club-card h3{font-size:17px;margin:0 0 3px;font-weight:700;}
+  .club-card .club-cat{font-size:12.5px;color:var(--slate);margin-bottom:16px;}
+  .club-metrics{display:flex;gap:18px;border-top:1px solid var(--line-light);padding-top:14px;}
+  .club-metrics div span{display:block;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;}
+  .club-metrics div small{font-size:10.5px;color:var(--slate);letter-spacing:0.02em;}
+  .club-link{
+    display:inline-flex;align-items:center;gap:5px;margin-top:16px;
+    font-size:12.5px;font-weight:700;color:var(--pitch);
+  }
+
+  /* ===== CARD SECTION ===== */
+  .card-section .wrap{display:grid;grid-template-columns:0.95fr 1.05fr;gap:60px;align-items:center;}
+  .smart-card{
+    width:100%;max-width:380px;aspect-ratio:1.586/1;
+    border-radius:18px;position:relative;margin:0 auto;
+    background:
+      repeating-linear-gradient(115deg, rgba(244,241,230,0.035) 0px, rgba(244,241,230,0.035) 2px, transparent 2px, transparent 26px),
+      linear-gradient(150deg,#103f29 0%, var(--pitch-dark) 55%, #061a14 100%);
+    border:1px solid rgba(244,241,230,0.14);
+    padding:22px 24px;color:var(--chalk);
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 18px 40px -18px rgba(11,46,34,0.55);
+  }
+  .smart-card:hover{transform:rotate(-1.2deg) translateY(-4px);}
+  .sc-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .sc-brand{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:0.06em;}
+  .sc-brand span{color:var(--gold);}
+  .sc-chip{width:38px;height:28px;border-radius:5px;background:linear-gradient(135deg,var(--gold),#c98f2a);}
+  .sc-mid{display:flex;justify-content:space-between;align-items:flex-end;}
+  .sc-squad small{display:block;font-size:9.5px;letter-spacing:0.1em;color:rgba(244,241,230,0.5);margin-bottom:3px;}
+  .sc-squad .num{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;letter-spacing:0.02em;}
+  .sc-qr{
+    width:46px;height:46px;border-radius:5px;
+    background-image:
+      linear-gradient(rgba(244,241,230,0.85) 50%, transparent 50%),
+      linear-gradient(90deg, rgba(244,241,230,0.85) 50%, transparent 50%);
+    background-size:8px 8px;
+    background-color:rgba(244,241,230,0.12);
+    opacity:0.9;
+  }
+  .sc-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+  .sc-name{font-size:14.5px;font-weight:600;letter-spacing:0.01em;}
+  .sc-club{font-size:10.5px;color:rgba(244,241,230,0.55);margin-top:2px;letter-spacing:0.04em;}
+  .sc-tier{
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.08em;
+    background:rgba(227,169,61,0.16);color:var(--gold);
+    padding:4px 9px;border-radius:20px;font-weight:700;
+  }
+  .card-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;}
+  .card-points li{display:flex;gap:14px;align-items:flex-start;}
+  .card-points .cp-ico{
+    width:30px;height:30px;border-radius:7px;flex-shrink:0;
+    background:#E1F5EE;color:#085041;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  }
+  .card-points h4{margin:0 0 4px;font-size:15px;font-weight:700;}
+  .card-points p{margin:0;font-size:13.5px;color:var(--slate);line-height:1.55;}
+
+  /* ===== SPONSOR DASHBOARD ===== */
+  .dash{
+    background:#fff;border-radius:18px;border:1px solid var(--line-light);
+    padding:30px;margin-top:46px;
+  }
+  .dash-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px;}
+  .dash-top h3{font-size:15px;margin:0;font-weight:700;}
+  .dash-top .dash-sub{font-size:12.5px;color:var(--slate);margin-top:2px;}
+  .dash-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line-light);border-radius:12px;overflow:hidden;}
+  .dash-cell{background:#fff;padding:20px 18px;}
+  .dash-cell span{display:block;font-size:11.5px;color:var(--slate);margin-bottom:8px;}
+  .dash-cell b{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:700;}
+  .dash-cell small{display:block;font-size:11px;color:var(--turf-light);margin-top:5px;font-weight:600;}
+  @media(max-width:880px){.dash-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ===== PRINCIPLES (scarce ads / impulse saving) ===== */
+  .principles{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .principle{
+    border:1px solid var(--line-dark);border-radius:var(--radius-card);
+    padding:28px;
+  }
+  .principle .p-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.08em;}
+  .principle h3{font-size:20px;margin:10px 0 10px;font-weight:700;font-family:'Anton',sans-serif;text-transform:uppercase;}
+  .principle p{font-size:14px;color:rgba(244,241,230,0.65);line-height:1.65;margin:0;}
+
+  /* ===== TESTIMONIALS / CTA SPLIT ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+  .split-card{
+    border-radius:var(--radius-card);padding:34px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:260px;
+  }
+  .split-card.biz{background:var(--pitch-dark);color:var(--chalk);}
+  .split-card.club{background:var(--gold);color:var(--pitch-dark);}
+  .split-card.member{background:var(--turf-light);color:var(--pitch-dark);}
+  .split-card h3{font-family:'Anton',sans-serif;font-size:24px;text-transform:uppercase;margin:0 0 12px;}
+  .split-card p{font-size:14.5px;line-height:1.6;margin:0 0 26px;max-width:380px;}
+  .split-card.biz p{color:rgba(244,241,230,0.7);}
+  .split-card.club p{color:rgba(10,15,12,0.72);}
+  .split-card.member p{color:rgba(10,15,12,0.72);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:rgba(244,241,230,0.55);padding:52px 0 28px;}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;border-bottom:1px solid rgba(244,241,230,0.1);padding-bottom:34px;margin-bottom:24px;}
+  .foot-brand .brand .name{color:var(--chalk);}
+  .foot-links{display:flex;gap:54px;flex-wrap:wrap;}
+  .foot-links h5{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,241,230,0.4);margin:0 0 14px;}
+  .foot-links a{display:block;font-size:13.5px;color:rgba(244,241,230,0.72);margin-bottom:10px;}
+  .foot-links a:hover{color:var(--chalk);}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;}
+    .clubs-grid{grid-template-columns:repeat(2,1fr);}
+    .card-section .wrap{grid-template-columns:1fr;}
+    .dash-grid{grid-template-columns:repeat(3,1fr);}
+    .principles{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+  @media(max-width:560px){
+    .clubs-grid{grid-template-columns:1fr;}
+    .dash-grid{grid-template-columns:repeat(2,1fr);}
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important;}
+  }
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <span class="mark">BH</span>
+      <span class="name">Ball Haus <span>Biz</span></span>
+    </a>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#network">Partner network</a>
+      <a href="#cards">Ball Haus Cards</a>
+      <a href="#sponsors">For sponsors</a>
+    </div>
+    <a href="#join" class="btn btn-gold">Become a partner</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Ball Haus Biz · The commercial layer of Ball Haus</span>
+        <h1>Where brands and football communities <em>play the same match.</em></h1>
+        <p class="lead">Businesses partner with Ball Haus. Members earn verified commissions for real product sales.</p>
+        <div class="hero-ctas">
+          <a href="#join" class="btn btn-gold">Find my place →</a>
+          <a href="#network" class="btn btn-ghost-dark">See the network</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="stat-clubs">6</b><span>Football clubs live</span></div>
+          <div class="stat"><b id="stat-members">1,842</b><span>Members earning</span></div>
+          <div class="stat"><b id="stat-commission">KSh 2.1M</b><span>Commission paid to date</span></div>
+          <div class="stat"><b id="stat-partners">19</b><span>Partner brands on board</span></div>
+        </div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pc-head">
+          <span class="pc-title">VALUE FLOW · LIVE</span>
+          <span class="live"><span class="dot"></span>STREAMING</span>
+        </div>
+        <div class="pitch-wrap">
+          <svg viewBox="0 0 900 460" role="img" aria-label="Animated diagram of a football pitch showing value moving from sponsor to community to member and back">
+            <title>Ball Haus Biz value flow</title>
+            <rect x="14" y="14" width="872" height="432" rx="10" fill="none" stroke="rgba(244,241,230,0.22)" stroke-width="2"/>
+            <line x1="450" y1="14" x2="450" y2="446" stroke="rgba(244,241,230,0.14)" stroke-width="2"/>
+            <circle cx="450" cy="230" r="62" fill="none" stroke="rgba(244,241,230,0.14)" stroke-width="2"/>
+            <rect x="14" y="120" width="120" height="220" fill="none" stroke="rgba(244,241,230,0.16)" stroke-width="2"/>
+            <rect x="766" y="120" width="120" height="220" fill="none" stroke="rgba(244,241,230,0.16)" stroke-width="2"/>
+
+            <circle cx="74" cy="230" r="30" fill="rgba(227,169,61,0.16)" stroke="#E3A93D" stroke-width="2"/>
+            <text x="74" y="236" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#E3A93D">BIZ</text>
+
+            <circle cx="450" cy="230" r="30" fill="rgba(244,241,230,0.1)" stroke="rgba(244,241,230,0.6)" stroke-width="2"/>
+            <text x="450" y="236" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#F4F1E6">COMM.</text>
+
+            <circle cx="826" cy="230" r="30" fill="rgba(47,158,92,0.22)" stroke="#2F9E5C" stroke-width="2"/>
+            <text x="826" y="236" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#F4F1E6">MEMBER</text>
+
+            <text x="74" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="rgba(244,241,230,0.45)">SPONSOR</text>
+            <text x="450" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="rgba(244,241,230,0.45)">DISTRIBUTES</text>
+            <text x="826" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="rgba(244,241,230,0.45)">EARNS</text>
+
+            <path id="passPath" d="M74,230 C220,120 320,120 450,230 C580,340 680,340 826,230 C680,120 580,120 450,230 C320,340 220,340 74,230 Z" fill="none" stroke="rgba(244,241,230,0.18)" stroke-width="2" stroke-dasharray="3 7"/>
+
+            <g>
+              <circle r="8" fill="#E3A93D">
+                <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+                  <mpath href="#passPath"/>
+                </animateMotion>
+              </circle>
+            </g>
+
+            <g font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#2F9E5C">
+              <text x="260" y="150" opacity="0">+KSh 4,200
+                <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.12;0.18;0.3;0.36;1" dur="7s" repeatCount="indefinite"/>
+              </text>
+              <text x="640" y="150" opacity="0">+KSh 1,890
+                <animate attributeName="opacity" values="0;0;0;1;1;0;0" keyTimes="0;0.4;0.46;0.52;0.64;0.7;1" dur="7s" repeatCount="indefinite"/>
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="pitch-labels"><span>SPONSOR INVESTS</span><span>COMMUNITY CONTROLS</span><span>MEMBER FINISHES</span></div>
+        <div class="ticker">
+          <span class="t-label">Commission paid this month</span>
+          <span class="t-val mono" id="ticker-val">KSh 318,460</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">How it works</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Sponsor Partnership</h3>
+        <p>A brand puts product, training, or capital into a Ball Haus Club through Biz — sports gear, fan experiences, nutrition, apparel. Commission rates are fixed before kickoff.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Community Distribution</h3>
+        <p>The club opens the catalogue to its members, runs the weekly challenge, and hosts the Saturday meetup. The community does what it already does best — show up.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Member Earns And Is Ranked</h3>
+        <p>Every sale is logged against a member's Ball Haus Card. Commission lands, points climb, and the club's Rankings move — all from one Squad Number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="network" style="background:var(--chalk-dim);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">Partner network</span>
+      <p>Each club runs its own catalogue, its own leaderboard, and its own sponsors, all settled through Ball Haus Biz.</p>
+    </div>
+    <div class="clubs-grid">
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#9B1C1C;">RB</span>
+          <span class="club-status live">LIVE NOW</span>
+        </div>
+        <h3>Red Box</h3>
+        <div class="club-cat">Football marketing &amp; sales</div>
+        <div class="club-metrics">
+          <div><span>247</span><small>members</small></div>
+          <div><span>38</span><small>products</small></div>
+          <div><span>KSh 76K</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="https://red-box-red.vercel.app/" target="_blank" rel="noopener">View live club ↗</a>
+      </div>
+
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#1F4D36;">RF</span>
+          <span class="club-status live">LIVE NOW</span>
+        </div>
+        <h3>The Referee Fan Club</h3>
+        <div class="club-cat">Player card decks &amp; image rights</div>
+        <div class="club-metrics">
+          <div><span>164</span><small>members</small></div>
+          <div><span>12</span><small>products</small></div>
+          <div><span>KSh 21K</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="#join">Request access →</a>
+      </div>
+
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#2C5B82;">BR</span>
+          <span class="club-status soon">ONBOARDING</span>
+        </div>
+        <h3>Boot Room</h3>
+        <div class="club-cat">Boots, gear &amp; reviews</div>
+        <div class="club-metrics">
+          <div><span>88</span><small>members</small></div>
+          <div><span>9</span><small>products</small></div>
+          <div><span>KSh 9K</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="#join">Request access →</a>
+      </div>
+
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#7A4E1C;">TL</span>
+          <span class="club-status soon">ONBOARDING</span>
+        </div>
+        <h3>Touchline Media</h3>
+        <div class="club-cat">Matchday content &amp; highlights</div>
+        <div class="club-metrics">
+          <div><span>132</span><small>members</small></div>
+          <div><span>6</span><small>products</small></div>
+          <div><span>KSh 5K</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="#join">Request access →</a>
+      </div>
+
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#5B6B22;">SD</span>
+          <span class="club-status live">LIVE NOW</span>
+        </div>
+        <h3>Supa Dishi</h3>
+        <div class="club-cat">Matchday nutrition &amp; meal plans</div>
+        <div class="club-metrics">
+          <div><span>41</span><small>members</small></div>
+          <div><span>4</span><small>products</small></div>
+          <div><span>KSh 1K</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="https://supadishi.vercel.app/" target="_blank" rel="noopener">View live club ↗</a>
+      </div>
+
+      <div class="club-card">
+        <div class="club-top">
+          <span class="club-init" style="background:#3E2C5B;">TB</span>
+          <span class="club-status soon">FORMING</span>
+        </div>
+        <h3>The Tactics Board</h3>
+        <div class="club-cat">Coaching &amp; match analysis</div>
+        <div class="club-metrics">
+          <div><span>57</span><small>members</small></div>
+          <div><span>3</span><small>products</small></div>
+          <div><span>KSh 0</span><small>this month</small></div>
+        </div>
+        <a class="club-link" href="#join">Request access →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cards" class="card-section">
+  <div class="wrap">
+    <div class="smart-card" id="smartCard">
+      <div class="sc-top">
+        <div class="sc-brand">BALL HAUS <span>CARD</span></div>
+        <div class="sc-chip"></div>
+      </div>
+      <div class="sc-mid">
+        <div class="sc-squad">
+          <small>SQUAD NUMBER</small>
+          <div class="num">№ 0427</div>
+        </div>
+        <div class="sc-qr"></div>
+      </div>
+      <div class="sc-bottom">
+        <div>
+          <div class="sc-name">A. KIMANI</div>
+          <div class="sc-club">RED BOX · FOOTBALL</div>
+        </div>
+        <span class="sc-tier">CONTENDER</span>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow dark">Ball Haus Cards</span>
+      <h2 class="display" style="font-size:clamp(26px,3vw,36px);margin:14px 0 16px;line-height:1.05;">One Squad Number. Every part of Ball Haus.</h2>
+      <p style="font-size:15px;color:var(--slate);line-height:1.65;margin-bottom:30px;max-width:460px;">A Ball Haus Card is the smart card every member gets the moment they join. It's the same identity across Clubs, Challenges, Rankings, and Biz — so a commission earned in Red Box shows up on the same card as a point won in the Referee Fan Club.</p>
+      <ul class="card-points">
+        <li>
+          <span class="cp-ico">01</span>
+          <div><h4>Write Your Story</h4><p>Every member starts the campaign with their own card, squad number, and a season-long story to build.</p></div>
+        </li>
+        <li>
+          <span class="cp-ico">02</span>
+          <div><h4>Challenges and Rankings</h4><p>Points from weekly challenges and Biz commissions both feed the same Rankings — one board, every win counted.</p></div>
+        </li>
+        <li>
+          <span class="cp-ico">03</span>
+          <div><h4>A world-class football ecosystem</h4><p>Tap in at meetups, partner storefronts, and matchday activations — the card is the access point to all of it.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sponsors" style="background:var(--chalk-dim);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">For sponsors and partners</span>
+      <h2>Sponsorship you can actually trace.</h2>
+      <p>Every commission is logged against a real Ball Haus Squad Number and a real sale. No estimated reach, no black-box impressions — just verified movement across the whole Biz network.</p>
+    </div>
+    <div class="dash">
+      <div class="dash-top">
+        <div>
+          <h3>Network-wide sponsor dashboard</h3>
+          <div class="dash-sub">Aggregated across all live and onboarding clubs · sample season-to-date</div>
+        </div>
+        <span class="club-status live">LIVE</span>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-cell"><span>Units sold</span><b>3,940</b><small>+12% vs last month</small></div>
+        <div class="dash-cell"><span>Revenue generated</span><b>KSh 1.6M</b><small>+9% vs last month</small></div>
+        <div class="dash-cell"><span>Active sellers</span><b>612</b><small>across 6 clubs</small></div>
+        <div class="dash-cell"><span>Avg. conversion</span><b>31%</b><small>club-verified sales</small></div>
+        <div class="dash-cell"><span>Commission paid</span><b>KSh 318K</b><small>this month</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Biz is built on</span>
+      <h2>Scarce advertising. Impulse saving.</h2>
+      <p>Two principles, borrowed from how a matchday actually feels — and applied to commerce instead of a feed.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <span class="p-eyebrow">PRINCIPLE 01</span>
+        <h3>Scarce advertising</h3>
+        <p>Clubs don't run banner ads to everyone. A sponsor gets placed in front of members who've already shown intent inside a challenge or catalogue browse — fewer impressions, far higher conviction, and a fixed commission instead of a guessed CPM.</p>
+      </div>
+      <div class="principle">
+        <span class="p-eyebrow">PRINCIPLE 02</span>
+        <h3>Impulse saving</h3>
+        <p>Members set a goal — boots, kit, a tournament fee — and choose to route part of what they earn toward it: commission from a sale, points from a challenge, or a small round-up on a partner checkout. It builds quietly in the background.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">Get involved</span>
+    </div>
+    <div class="split">
+      <div class="split-card biz">
+        <div>
+          <h3>I'm a business</h3>
+          <p>Put your products in front of football communities that already trust the people selling them. Pay only on verified commission, see every sale in your dashboard.</p>
+        </div>
+        <a href="#top" class="btn btn-gold">Partner with Ball Haus Biz →</a>
+      </div>
+      <div class="split-card club">
+        <div>
+          <h3>I'm building a community</h3>
+          <p>Bring your club into Ball Haus, get a catalogue, a leaderboard, and sponsors lined up through Biz — and give every member their own Ball Haus Card.</p>
+        </div>
+        <a href="https://ballhaus.vercel.app/#clubs" target="_blank" rel="noopener" class="btn btn-ink">Explore Ball Haus Clubs ↗</a>
+      </div>
+      <div class="split-card member">
+        <div>
+          <h3>Become a member</h3>
+          <p>Join a club, get your Ball Haus Card and Squad Number, and start earning commission, points, and Rankings of your own — while saving toward a goal in the background.</p>
+        </div>
+        <a href="https://ballhaus.vercel.app/#join" target="_blank" rel="noopener" class="btn btn-ink">Get my Ball Haus Card ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="mark">BH</span>
+          <span class="name">Ball Haus Biz</span>
+        </a>
+        <p style="max-width:280px;font-size:13px;line-height:1.6;margin-top:14px;">The commercial layer of Ball Haus — connecting football communities, brands, and the members who earn from both.</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h5>Biz</h5>
+          <a href="#how">How it works</a>
+          <a href="#network">Partner network</a>
+          <a href="#sponsors">Sponsor dashboard</a>
+        </div>
+        <div>
+          <h5>Ecosystem</h5>
+          <a href="https://ballhaus.vercel.app/#clubs" target="_blank" rel="noopener">Ball Haus Clubs ↗</a>
+          <a href="https://red-box-red.vercel.app/" target="_blank" rel="noopener">Red Box ↗</a>
+          <a href="#cards">Ball Haus Cards</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="#join">Become a partner</a>
+          <a href="#top">A Palilia Lab creation</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ball Haus Biz — demo, for illustration only.</span>
+      <span>Write Your Story.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var tickerEl = document.getElementById('ticker-val');
+    var commissionStat = document.getElementById('stat-commission');
+    var membersStat = document.getElementById('stat-members');
+    var base = 318460;
+    var commBase = 2100000;
+    var memBase = 1842;
+
+    function fmtKsh(n){
+      return 'KSh ' + Math.round(n).toLocaleString('en-KE');
+    }
+    function fmtKshShort(n){
+      return 'KSh ' + (n/1000000).toFixed(1) + 'M';
+    }
+
+    setInterval(function(){
+      base += Math.floor(Math.random()*340) + 40;
+      tickerEl.textContent = fmtKsh(base);
+      commBase += Math.floor(Math.random()*340) + 40;
+      commissionStat.textContent = fmtKshShort(commBase);
+      if(Math.random() > 0.6){
+        memBase += 1;
+        membersStat.textContent = memBase.toLocaleString('en-KE');
+      }
+    }, 3200);
+  })();
+</script>
+
+</body>
+</html>
